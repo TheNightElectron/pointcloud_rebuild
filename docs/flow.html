@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>球面重构与两种精度检验</title>
+<style>
+body { margin:0; background:#fff; color:#172e4f }
+main { margin:auto; max-width:960px; overflow-x:auto }
+svg { display:block; width:100%; min-width:960px; font-family:"Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif; fill:#10294a }
+.heading { font-size:28px; font-weight:700 }
+.name, .strong { font-size:19px; font-weight:600 }
+.hint, .light { font-size:16px; fill:#415d7c }
+.strong, .light { fill:#fff }
+.box { fill:#f5f9ff; stroke:#b4c9e2; stroke-width:1.5 }
+.focus { fill:#1059bc }
+.arrow { fill:none; stroke:#577aa0; stroke-width:2 }
+</style>
+</head>
+<body><main>
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="flow-title flow-desc" viewBox="0 0 960 600">
+<title id="flow-title">球面重构与两种精度检验</title>
+<desc id="flow-desc">实测点云按点号整理，筛出最大密度簇，拟合自由球，再对照干涉仪。NIST 公开点云全部等权参与拟合，球心和半径与参考值比较。</desc>
+<defs>
+<marker id="flow-arrow" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#577aa0"/></marker>
+</defs>
+<rect width="960" height="600" fill="#fff"/>
+<text x="28" y="52" class="heading">从点云重构球面，分别检验间距与拟合算法</text>
+<path d="M28 80H932 M28 284H932 M28 488H932" stroke="#cbd9e9"/>
+<text x="28" y="120" class="name">实测扫描</text><text x="188" y="120" class="hint">每个位置独立求解</text>
+<path d="M224 200 h32" class="arrow" marker-end="url(#flow-arrow)"/>
+<path d="M460 200 h32" class="arrow" marker-end="url(#flow-arrow)"/>
+<path d="M696 200 h32" class="arrow" marker-end="url(#flow-arrow)"/>
+<rect x="28" y="144" width="196" height="112" rx="8" class="box"/>
+<g text-anchor="middle"><text x="126" y="178" class="name">读取点云</text>
+<text x="126" y="208" class="hint">原始 XYZ 或极坐标</text>
+<text x="126" y="232" class="hint">按点号整理</text></g>
+<rect x="264" y="144" width="196" height="112" rx="8" class="box"/>
+<g text-anchor="middle"><text x="362" y="178" class="name">DBSCAN 筛点</text>
+<text x="362" y="208" class="hint">保留最大密度簇</text>
+<text x="362" y="232" class="hint">两种算法共用</text></g>
+<rect x="500" y="144" width="196" height="112" rx="8" class="focus"/>
+<g text-anchor="middle"><text x="598" y="178" class="strong">自由球拟合</text>
+<text x="598" y="208" class="light">等权 L2 与软 L1</text>
+<text x="598" y="232" class="light">输出球心和半径</text></g>
+<rect x="736" y="144" width="196" height="112" rx="8" class="box"/>
+<g text-anchor="middle"><text x="834" y="178" class="name">对照干涉仪</text>
+<text x="834" y="208" class="hint">两球心三维间距</text>
+<text x="834" y="232" class="hint">减去读数差绝对值</text></g>
+<text x="28" y="320" class="name">NIST 参考测试</text><text x="188" y="320" class="hint">30 组公开球面数据</text>
+<path d="M224 400 h32" class="arrow" marker-end="url(#flow-arrow)"/>
+<path d="M460 400 h32" class="arrow" marker-end="url(#flow-arrow)"/>
+<path d="M696 400 h32" class="arrow" marker-end="url(#flow-arrow)"/>
+<rect x="28" y="344" width="196" height="112" rx="8" class="box"/>
+<g text-anchor="middle"><text x="126" y="378" class="name">读取 .ds</text>
+<text x="126" y="408" class="hint">读取各组点数</text>
+<text x="126" y="432" class="hint">及三维坐标</text></g>
+<rect x="264" y="344" width="196" height="112" rx="8" class="box"/>
+<g text-anchor="middle"><text x="362" y="378" class="name">保留全部点</text>
+<text x="362" y="408" class="hint">不筛选、不降权</text>
+<text x="362" y="432" class="hint">保留重复点</text></g>
+<rect x="500" y="344" width="196" height="112" rx="8" class="focus"/>
+<g text-anchor="middle"><text x="598" y="378" class="strong">等权正交 L2</text>
+<text x="598" y="408" class="light">使用同一拟合函数</text>
+<text x="598" y="432" class="light">输出球心和半径</text></g>
+<rect x="736" y="344" width="196" height="112" rx="8" class="box"/>
+<g text-anchor="middle"><text x="834" y="378" class="name">对照 .fit</text>
+<text x="834" y="408" class="hint">球心三维偏差</text>
+<text x="834" y="432" class="hint">半径绝对偏差</text></g>
+<text x="28" y="532" class="name">两条路径都自由求解半径</text>
+<text x="28" y="564" class="hint">干涉仪读数与参考球参数仅用于最后一步比较。拟合使用毫米，极坐标输入角度使用度。</text>
+</svg>
+</main></body>
+</html>

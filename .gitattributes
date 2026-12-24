@@ -1,0 +1,5 @@
+* text=auto eol=lf
+data/**/*.txt -text -diff
+data/**/*.ds -text -diff
+data/**/*.fit -text -diff
+*.png binary
